@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Portfolio — Creator / Editor / Developer</title>
+<meta name="description" content="Personal portfolio — content creator, video editor & web developer.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- This is the top-level page body. It contains the whole website content. -->
+
+<!-- noise/grain overlay -->
+<div class="grain"></div>
+
+<!-- ============ NAV / TIMELINE SCRUBBER ============ -->
+<!-- Header contains the top navigation and the timeline menu. -->
+<header class="site-header" id="siteHeader">
+  <div class="nav-top">
+    <!-- logoMark is an ID used by JS to show initials in the top-left circle. -->
+    <a href="#home" class="logo" id="logoMark">IME</a>
+
+    <!-- menuBtn controls the mobile menu open/close state. -->
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+  </div>
+
+  <!-- timelineNav is the navigation section with links to each page section. -->
+  <nav class="timeline-nav" id="timelineNav" aria-label="Section navigation">
+    <div class="timeline-track">
+      <div class="timeline-playhead" id="playhead"></div>
+      <a class="chapter" data-target="home" href="#home"><span class="chapter-tick"></span><span class="chapter-label">Home</span></a>
+      <a class="chapter" data-target="about" href="#about"><span class="chapter-tick"></span><span class="chapter-label">About</span></a>
+      <a class="chapter" data-target="work" href="#work"><span class="chapter-tick"></span><span class="chapter-label">Work</span></a>
+      <a class="chapter" data-target="skills" href="#skills"><span class="chapter-tick"></span><span class="chapter-label">Skills</span></a>
+      <a class="chapter" data-target="company" href="#company"><span class="chapter-tick"></span><span class="chapter-label">Company</span></a>
+      <a class="chapter" data-target="contact" href="#contact"><span class="chapter-tick"></span><span class="chapter-label">Contact</span></a>
+    </div>
+  </nav>
+</header>
+
+<!-- ============ HERO ============ -->
+<!-- The hero section is the first screen the user sees. -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="rec-badge"><span class="rec-dot"></span> REC <span class="rec-time" id="recTime">00:00</span></div>
+
+    <!-- This is the main page title. The JS script fills the name here. -->
+    <h1 class="hero-name" id="heroName"></h1>
+
+    <div class="hero-role">
+      <span class="hero-role-prefix">/ shooting :</span>
+      <!-- roleText is updated by JS to show a changing role string. -->
+      <span class="hero-role-text" id="roleText"></span><span class="cursor">|</span>
+    </div>
+
+    <p class="hero-tagline" id="heroTagline">
+      I make videos, edit them, and build the websites that host them. Three tracks, one timeline.
+    </p>
+
+    <div class="hero-cta">
+      <a href="#" class="btn btn-primary" id="ctaReel">▶ Watch the reel</a>
+      <a href="#" class="btn btn-outline" id="ctaCode">&lt;/&gt; View the code</a>
+    </div>
+
+    <div class="hero-stats" id="heroStats"></div>
+  </div>
+
+  <div class="hero-frame">
+    <div class="frame-corners"><span></span><span></span><span></span><span></span></div>
+    <div class="frame-badge">LIVE • 4K</div>
+    <div class="frame-fill">
+      <div class="frame-bars">
+        <span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div class="frame-monogram" id="frameMonogram"><img src="assets/me.jpg" alt="Subham Maharana"></div>
+    </div>
+    <div class="frame-scrub"><div class="frame-scrub-fill"></div></div>
+  </div>
+</section>
+
+<!-- ============ ABOUT ============ -->
+<section class="about" id="about">
+  <div class="section-head">
+    <span class="section-eyebrow">01 / About</span>
+    <h2 class="section-title">Behind the camera<br>and behind the code.</h2>
+  </div>
+
+  <div class="about-grid">
+    <div class="about-photo">
+      <!-- This image block is the about section photo. The <img> tag shows your picture. -->
+      <div class="photo-frame">
+        <div class="photo-fill" id="photoFill"><img src="assets/me.jpg" alt="Subham Maharana"></div>
+        <div class="photo-tc">CAM_01 · 00:00:00:00</div>
+      </div>
+    </div>
+
+    <!-- This is the about text content. JS also writes the paragraph here. -->
+    <div class="about-copy">
+      <p id="aboutText">
+        I run a YouTube channel, edit every frame myself in Premiere Pro, and design the
+        thumbnails, sets and screens that go with it. Off camera, I build the tools and
+        websites that keep the whole operation running — including the big screen at the
+        studio. Three disciplines, one workflow.
+      </p>
+      <div class="about-stats" id="aboutStats"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SKILLS / TRACKS ============ -->
+<section class="skills" id="skills">
+  <div class="section-head">
+    <span class="section-eyebrow">02 / Skills</span>
+    <h2 class="section-title">Three tracks.<br>One timeline.</h2>
+  </div>
+
+  <div class="tracks" id="tracks"></div>
+</section>
+
+<!-- ============ WORK ============ -->
+<section class="work" id="work">
+  <div class="section-head">
+    <span class="section-eyebrow">03 / Work</span>
+    <h2 class="section-title">Selected uploads.</h2>
+  </div>
+
+  <div class="filters" id="filters"></div>
+  <div class="work-grid" id="workGrid"></div>
+</section>
+
+<!-- ============ COMPANY / BIG SCREEN ============ -->
+<section class="company" id="company">
+  <div class="section-head">
+    <span class="section-eyebrow">04 / Company</span>
+    <h2 class="section-title">Running the studio<br>on my own stack.</h2>
+  </div>
+
+  <div class="company-grid">
+    <p class="company-copy" id="companyCopy">
+      Every screen in the building — from the lobby display to the studio backdrop —
+      runs on software I wrote. It's the same instinct as editing a video: build the
+      thing, watch it play back, fix what's off, ship it again.
+    </p>
+
+    <div class="screen-mock">
+      <div class="screen-frame">
+        <div class="screen-glass">
+          <div class="screen-logo" id="screenLogo">YOUR COMPANY</div>
+          <div class="screen-scan"></div>
+        </div>
+        <div class="screen-stand"></div>
+        <div class="screen-base"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<!-- The contact section holds email, social links, and the contact form. -->
+<section class="contact" id="contact">
+  <div class="section-head">
+    <span class="section-eyebrow">05 / Contact</span>
+    <h2 class="section-title">Let's make<br>something.</h2>
+  </div>
+
+  <div class="contact-grid">
+    <!-- contactEmail uses JS to update the link and visible text. -->
+    <a class="contact-email" id="contactEmail" href="mailto:you@example.com">you@example.com</a>
+
+    <!-- This is where the social buttons (YouTube, GitHub, LinkedIn, Instagram) appear. -->
+    <div class="contact-socials" id="contactSocials"></div>
+
+    <!-- The contact form collects name, email, and message from the visitor. -->
+    <form class="contact-form" id="contactForm">
+      <div class="form-row">
+        <label for="fName">Name</label>
+        <input type="text" id="fName" name="name" required>
+      </div>
+      <div class="form-row">
+        <label for="fEmail">Email</label>
+        <input type="email" id="fEmail" name="email" required>
+      </div>
+      <div class="form-row">
+        <label for="fMsg">Message</label>
+        <textarea id="fMsg" name="message" rows="4" required></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+      <p class="form-note" id="formNote"></p>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <!-- year and footerName are filled in by JS when the page loads. -->
+  <span>© <span id="year"></span> <span id="footerName">Your Name</span></span>
+  <span class="footer-tc">END OF FILE · 00:00:00:00</span>
+  <a href="#home" class="back-top">Back to top ↑</a>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
